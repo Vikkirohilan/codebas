@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Tracker - Codebase</title>
+    <link rel="stylesheet" href="css/location-tracker.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Navigation -->
+        <section class="top">
+            <div class="navbar">
+                <header>
+                    <a href="index.html">
+                        <h1 id="codebase"><span>code</span>base</h1>
+                    </a>
+                    <nav>
+                        <ul>
+                            <li><a href="service.html" target="_parent">Services</a></li>
+                            <li><a href="applyforjobs.html">Apply for Jobs</a></li>
+                            <li><a href="contact-us.html">Contact Us</a></li>
+                            <li><a href="location-tracker.html" class="active">Location Tracker</a></li>
+                            <li><button class="btn">Hire Developers</button></li>
+                        </ul>
+                    </nav>
+                </header>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <section class="main-section">
+            <div class="container">
+                <h1 class="primary-heading">Location Tracker</h1>
+                <p class="subtitle">Track your location in real-time with permission-based access</p>
+
+                <!-- Permission Status -->
+                <div class="status-card">
+                    <div class="status-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h2>Permission Status</h2>
+                    </div>
+                    <div class="status-content">
+                        <div class="status-indicator" id="permissionStatus">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Checking permissions...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <button class="btn btn-primary" id="requestPermissionBtn">
+                        <i class="fas fa-map-marker-alt"></i> Request Location Permission
+                    </button>
+                    <button class="btn btn-success" id="getCurrentLocationBtn" disabled>
+                        <i class="fas fa-crosshairs"></i> Get Current Location
+                    </button>
+                    <button class="btn btn-info" id="startTrackingBtn" disabled>
+                        <i class="fas fa-play"></i> Start Tracking
+                    </button>
+                    <button class="btn btn-danger" id="stopTrackingBtn" disabled>
+                        <i class="fas fa-stop"></i> Stop Tracking
+                    </button>
+                </div>
+
+                <!-- Location Info and Map Container -->
+                <div class="content-grid">
+                    <!-- Location Information -->
+                    <div class="info-card">
+                        <h2><i class="fas fa-info-circle"></i> Location Information</h2>
+                        <div id="locationInfo" class="location-details">
+                            <p class="no-data">No location data available. Click "Get Current Location" to start.</p>
+                        </div>
+                    </div>
+
+                    <!-- Map Container -->
+                    <div class="map-card">
+                        <h2><i class="fas fa-map"></i> Map View</h2>
+                        <div id="map"></div>
+                    </div>
+                </div>
+
+                <!-- Location History -->
+                <div class="history-card">
+                    <div class="history-header">
+                        <h2><i class="fas fa-history"></i> Location History</h2>
+                        <div class="history-controls">
+                            <button class="btn btn-small" id="clearHistoryBtn">
+                                <i class="fas fa-trash"></i> Clear History
+                            </button>
+                            <button class="btn btn-small" id="exportHistoryBtn">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                        </div>
+                    </div>
+                    <div id="locationHistory" class="history-list">
+                        <p class="no-data">No location history yet.</p>
+                    </div>
+                </div>
+
+                <!-- Error Display -->
+                <div id="errorDisplay" class="error-card" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="errorMessage"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section class="last-section">
+            <div class="last-1">
+                <h2>Join us to unleash the world's untapped human potential</h2>
+                <div class="last-btns-l">
+                    <button class="btn">Hire Developers</button>
+                    OR
+                    <button class="btn" id="apply-btn">Apply For Jobs</button>
+                </div>
+            </div>
+            <div class="last-2">
+                <img id="codebase-img"
+                    src="https://www.codebase.com/wp-content/uploads/2022/03/Codebase_White_transparent-300x169.png"
+                    alt="Codebase Logo">
+                <hr>
+                <div class="container6">
+                    <div>
+                        <div>
+                            <img src="https://www.codebase.com/wp-content/themes/codebase-theme/img/social-icons/linkedin.svg"
+                                alt="" class="contact-img">
+                            <img src="https://www.codebase.com/wp-content/themes/codebase-theme/img/social-icons/youtube.svg"
+                                alt="" class="contact-img">
+                            <img src="https://www.codebase.com/wp-content/themes/codebase-theme/img/social-icons/instagram.svg"
+                                alt="" class="contact-img">
+                            <img src="https://www.codebase.com/wp-content/themes/codebase-theme/img/social-icons/twitter.svg"
+                                alt="" class="contact-img">
+                            <img src="https://www.codebase.com/wp-content/themes/codebase-theme/img/social-icons/facebook.svg"
+                                alt="" class="contact-img">
+                        </div>
+                        <h3>© 2023 Codebase, LLC. All rights reserved.</h3>
+                        <h3 style="color: #c9c0c0;">4203 Minuteman Drive #200, Draper, UT 84020</h3>
+                    </div>
+                    <ul>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/location-tracker.js"></script>
+</body>
+
+</html>
